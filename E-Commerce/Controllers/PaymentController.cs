@@ -9,6 +9,9 @@ namespace E_Commerce.Controllers
     {
         //create or update PaymentIntent
         //post baseUrl/api/payments/basketId
-        //basketId => BasketDto
+        //basketId => BasketDto updated with paymentintentid and client secret
+        //authorized
+
+
     }
 }
