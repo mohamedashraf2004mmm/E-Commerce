@@ -10,5 +10,9 @@ namespace E_Commerce.Domain.Entities.Baskets
     {
         public string Id { get; set; } = default!;  
         public ICollection<BasketItem> BasketItems { get; set; } = [];
+        public string? ClientSecret { get; set; }
+        public string? PaymnetIntentId { get; set; }
+        public int? DeliveryMethodId { get; set; }
+        public int? ShippingPrice { get; set; }
     }
 }

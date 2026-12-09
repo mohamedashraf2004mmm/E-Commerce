@@ -11,5 +11,9 @@ namespace E_Commerce.Application.DTOs.Baskets
     {
         public string Id { get; set; } = default!;
         public ICollection<BasketItemDto> BasketItems { get; set; } = [];
+        public string? ClientSecret { get; set; }
+        public string? PaymnetIntentId { get; set; }
+        public int? DeliveryMethodId { get; set; }
+        public int? ShippingPrice { get; set; }
     }
 }
