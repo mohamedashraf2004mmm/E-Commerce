@@ -1,5 +1,8 @@
 ﻿using E_Commerce.Application.Common;
 using E_Commerce.Application.Contracts;
+using Microsoft.Extensions.Options;
+using Stripe;
+using Stripe.Terminal;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,9 +13,22 @@ namespace E_Commerce.Infrastructure.Payments
 {
     internal class StripePaymentGateway : IPaymentGateway
     {
-        public Task<Result<PaymentIntentResult>> CreatePaymentIntentAsync(decimal amount, string currency, CancellationToken ct = default)
+        private readonly PaymentGatewaySettings _payment;
+        private readonly PaymentIntentService _paymentIntentService = new();
+        public StripePaymentGateway(IOptions<PaymentGatewaySettings>options)
         {
-            throw new NotImplementedException();
+            _payment = options.Value;
+        }
+        public async Task<Result<PaymentIntentResult>> CreatePaymentIntentAsync(decimal amount, string currency, CancellationToken ct = default)
+        {
+            var options = new PaymentIntentCreateOptions()
+            {
+                Amount = (long)amount,
+                Currency = currency.ToLower(),
+                AllowedPaymentMethodTypes = ["card"]
+            };
+           var intent = await _paymentIntentService.CreateAsync(options, cancellationToken: ct);
+            return new PaymentIntentResult(intent.Id, intent.ClientSecret);
         }
 
         public Task<Result<PaymentIntentResult>> UpdatePaymentIntentAsync(decimal amount, string paymentIntentId, CancellationToken ct = default)
