@@ -13,7 +13,7 @@ namespace E_Commerce.Application.Services
     {
         public Task<Result<BasketDto>> CreateOrUpdatePaymentIntentAsync(string basketId, CancellationToken ct = default)
         {
-            
+            throw new NotImplementedException();
         }
     }
 }
