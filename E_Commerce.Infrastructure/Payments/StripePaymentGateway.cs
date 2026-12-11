@@ -31,9 +31,14 @@ namespace E_Commerce.Infrastructure.Payments
             return new PaymentIntentResult(intent.Id, intent.ClientSecret);
         }
 
-        public Task<Result<PaymentIntentResult>> UpdatePaymentIntentAsync(decimal amount, string paymentIntentId, CancellationToken ct = default)
+        public async Task<Result<PaymentIntentResult>> UpdatePaymentIntentAsync(decimal amount, string paymentIntentId, CancellationToken ct = default)
         {
-            throw new NotImplementedException();
+            var options = new PaymentIntentUpdateOptions()
+            {
+                Amount = (long)amount
+            };
+           var intent = await _paymentIntentService.UpdateAsync(paymentIntentId, options, cancellationToken: ct);
+            return new PaymentIntentResult(intent.Id, intent.ClientSecret);
         }
     }
 }
