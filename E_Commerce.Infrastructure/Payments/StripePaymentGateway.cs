@@ -34,7 +34,7 @@ namespace E_Commerce.Infrastructure.Payments
         public async Task<Result<PaymentIntentResult>> UpdatePaymentIntentAsync(decimal amount, string paymentIntentId, CancellationToken ct = default)
         {
             var options = new PaymentIntentUpdateOptions()
-            {
+            { 
                 Amount = (long)amount
             };
            var intent = await _paymentIntentService.UpdateAsync(paymentIntentId, options, cancellationToken: ct);
