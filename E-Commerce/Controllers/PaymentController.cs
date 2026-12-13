@@ -47,21 +47,29 @@ namespace E_Commerce.Controllers
                 {
                     case EventTypes.PaymentIntentSucceeded:
                         //change order status to succeeded
+                        var paymentIntent = stripeEvent.Data.Object as PaymentIntent;
+                        if (paymentIntent is not null)
+                            await _paymentService.PaymentSucceeded(paymentIntent.Id);
                         break;
+
                     case EventTypes.PaymentIntentPaymentFailed:
                         //change order status to failed
+                        var paymentIntentFailed = stripeEvent.Data.Object as PaymentIntent;
+                        if (paymentIntentFailed is not null)
+                            await _paymentService.PaymentFailed(paymentIntentFailed.Id);
                         break;
 
                     default:
                         break;
 
                 }
-
+                return Ok();
 
             }
             catch (StripeException ex)
             {
                 Console.WriteLine(ex.Message);
+                return BadRequest(ex.Message);
             }
         }
     }
