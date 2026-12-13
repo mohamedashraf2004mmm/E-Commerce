@@ -42,10 +42,26 @@ namespace E_Commerce.Controllers
                 var stripeEvent = EventUtility.ConstructEvent(requestJson,
                     Request.Headers["Stripe-Signature"],
                     _paymentGatewaySettings.WebhookSecret);
-            }
-            catch (Exception ex)
-            {
 
+                switch (stripeEvent.Type)
+                {
+                    case EventTypes.PaymentIntentSucceeded:
+                        //change order status to succeeded
+                        break;
+                    case EventTypes.PaymentIntentPaymentFailed:
+                        //change order status to failed
+                        break;
+
+                    default:
+                        break;
+
+                }
+
+
+            }
+            catch (StripeException ex)
+            {
+                Console.WriteLine(ex.Message);
             }
         }
     }
