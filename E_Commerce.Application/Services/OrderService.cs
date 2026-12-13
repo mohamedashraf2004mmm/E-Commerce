@@ -36,7 +36,13 @@ namespace E_Commerce.Application.Services
             if (basket.BasketItems.Count == 0)
                 return Error.Validation("Basket is empty", $"Can not create order with basket id {basket.Id}");
 
-           // var exOrder = _unitOfWork.GetRepository<Order,Guid>().GetByIdAsync()
+            var existingOrder = await _unitOfWork.GetRepository<Order, Guid>()
+                .GetByIdAsync(new PaymentIntentSpec(basket.PaymnetIntentId!));
+
+            if (existingOrder != null)
+            {
+                _unitOfWork.GetRepository<Order, Guid>().Remove(existingOrder);
+            }
 
             var orderItems = new List<OrderItem>(basket.BasketItems.Count);
             var productIds = basket.BasketItems.Select(x => x.Id).ToHashSet();
