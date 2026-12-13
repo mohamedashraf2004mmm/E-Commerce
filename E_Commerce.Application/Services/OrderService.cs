@@ -36,6 +36,8 @@ namespace E_Commerce.Application.Services
             if (basket.BasketItems.Count == 0)
                 return Error.Validation("Basket is empty", $"Can not create order with basket id {basket.Id}");
 
+           // var exOrder = _unitOfWork.GetRepository<Order,Guid>().GetByIdAsync()
+
             var orderItems = new List<OrderItem>(basket.BasketItems.Count);
             var productIds = basket.BasketItems.Select(x => x.Id).ToHashSet();
 
@@ -72,7 +74,7 @@ namespace E_Commerce.Application.Services
             //subtotal
             var subTotal = orderItems.Sum(o => o.Quantity * o.Price);
 
-            var order = new Order(email, orderAddress, orderItems, deliveryMethod, subTotal);
+            var order = new Order(email, orderAddress, orderItems, deliveryMethod, subTotal , basket.PaymnetIntentId);
             _unitOfWork.GetRepository<Order,Guid>().Add(order);
             var result = await _unitOfWork.SaveChangesAsync(ct);
 

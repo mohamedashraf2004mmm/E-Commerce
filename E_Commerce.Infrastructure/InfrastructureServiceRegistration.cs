@@ -5,6 +5,7 @@ using E_Commerce.Infrastructure.Data;
 using E_Commerce.Infrastructure.DataSeeding;
 using E_Commerce.Infrastructure.Identity;
 using E_Commerce.Infrastructure.Identity.Data;
+using E_Commerce.Infrastructure.Payments;
 using E_Commerce.Infrastructure.Repositories;
 using E_Commerce.Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -87,6 +88,8 @@ namespace E_Commerce.Infrastructure
                     ClockSkew = TimeSpan.Zero
                 };
             });
+
+            services.AddSingleton<IPaymentGateway, StripePaymentGateway>();
 
             return services;
         }

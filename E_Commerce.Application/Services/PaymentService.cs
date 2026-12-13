@@ -15,7 +15,7 @@ using System.Threading.Tasks;
 
 namespace E_Commerce.Application.Services
 {
-    internal class PaymentService : IPaymentService
+    public class PaymentService : IPaymentService
     {
         private readonly IBasketRepository _basketRepository;
         private readonly IUnitOfWork _unitOfWork;
