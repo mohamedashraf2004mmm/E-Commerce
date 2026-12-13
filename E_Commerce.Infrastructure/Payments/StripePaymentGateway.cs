@@ -13,11 +13,11 @@ namespace E_Commerce.Infrastructure.Payments
 {
     internal class StripePaymentGateway : IPaymentGateway
     {
-        private readonly PaymentGatewaySettings _payment;
+       // private readonly PaymentGatewaySettings _payment;
         private readonly PaymentIntentService _paymentIntentService = new();
         public StripePaymentGateway(IOptions<PaymentGatewaySettings>options)
         {
-            _payment = options.Value;
+            StripeConfiguration.ApiKey = options.Value.SecretKey;
         }
         public async Task<Result<PaymentIntentResult>> CreatePaymentIntentAsync(decimal amount, string currency, CancellationToken ct = default)
         {

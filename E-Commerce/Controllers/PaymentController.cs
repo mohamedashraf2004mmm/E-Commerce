@@ -21,6 +21,7 @@ namespace E_Commerce.Controllers
             _paymentService = paymentService;
         }
         [Authorize]
+        [HttpPost("{basketId}")]
         public async Task<ActionResult<BasketDto>>CreateOrUpdatePaymentIntent(string basketId , CancellationToken ct)
         {
            return ToActionResult( await _paymentService.CreateOrUpdatePaymentIntentAsync(basketId, ct));
